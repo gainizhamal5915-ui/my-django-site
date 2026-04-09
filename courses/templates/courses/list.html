@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5 animate__animated animate__fadeInDown">
+    <div class="col-md-8">
+        <h1 class="display-4 fw-bold">Доступные <span style="color: var(--accent);">Программы</span></h1>
+        <p class="text-muted">Прокачай свои скиллы на темной стороне кода.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for course in courses %}
+    <div class="col-md-4 animate__animated animate__zoomIn" style="animation-delay: {{ forloop.counter0|add:0.1 }}s">
+        <div class="card h-100 p-2">
+            {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top rounded" style="height: 200px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">{{ course.title }}</h5>
+                <p class="text-muted small">{{ course.description|truncatewords:15 }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <span class="small" style="color: var(--accent);">{{ course.lessons.count }} уроков</span>
+                    <a href="{% url 'course_detail' course.id %}" class="btn-red btn-sm">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

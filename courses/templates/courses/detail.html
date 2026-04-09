@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - Программа обучения{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Главная</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ course.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="bg-white p-5 rounded shadow-sm mb-4 border-start border-primary border-5">
+                <h1 class="fw-bold display-5">{{ course.title }}</h1>
+                <p class="fs-5 text-muted mt-3">{{ course.description }}</p>
+
+                <div class="d-flex gap-3 mt-4">
+                    <span class="badge bg-light text-dark border p-2">
+                        📅 Создан: {{ course.created_at|date:"d.m.Y" }}
+                    </span>
+                    <span class="badge bg-light text-dark border p-2">
+                        📚 Уроков: {{ course.lessons.count }}
+                    </span>
+                </div>
+            </div>
+
+            <h3 class="mb-4 d-flex align-items-center">
+                <span class="me-2">📖</span> Программа курса
+            </h3>
+
+            <div class="list-group shadow-sm mb-5">
+                {% for lesson in course.lessons.all %}
+                <a href="{% url 'lesson_detail' lesson.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px; min-width: 35px;">
+                            {{ forloop.counter }}
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">{{ lesson.title }}</h6>
+                            <small class="text-muted">Нажмите, чтобы начать изучение</small>
+                        </div>
+                    </div>
+                    <span class="text-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-play-circle-fill" viewBox="0 0 16 16">
+                          <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z"/>
+                        </svg>
+                    </span>
+                </a>
+                {% empty %}
+                <div class="list-group-item text-center p-5 border-dashed">
+                    <p class="text-muted mb-0">В этом курсе пока нет доступных уроков.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top" alt="{{ course.title }}">
+                {% endif %}
+                <div class="card-body text-center p-4">
+                    <h5 class="fw-bold mb-3">Готовы начать?</h5>
+                    <p class="text-muted small mb-4">Получите доступ ко всем материалам курса прямо сейчас.</p>
+                    {% if user.is_authenticated %}
+                        <button class="btn btn-success w-100 py-2 fw-bold">Вы уже записаны</button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-primary w-100 py-2 fw-bold">Войти и начать</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

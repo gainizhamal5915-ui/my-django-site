@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center animate__animated animate__fadeIn">
+    <div class="col-lg-10">
+        <div class="p-4 mb-4" style="background: #111; border-left: 4px solid var(--accent); border-radius: 5px;">
+            <h2 class="fw-bold mb-0">{{ lesson.title }}</h2>
+            <small class="text-muted">Курс: {{ lesson.course.title }}</small>
+        </div>
+
+        {% if lesson.video_url %}
+        <div class="card overflow-hidden mb-4 shadow-lg" style="border-color: #333;">
+            <div class="ratio ratio-16x9">
+                <iframe src="{{ lesson.video_url }}" allowfullscreen></iframe>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card shadow-lg border-0 mb-4">
+            <div class="card-body p-md-5">
+                <div style="font-size: 1.1rem; line-height: 1.8; color: #ccc;">
+                    {{ lesson.content|linebreaks }}
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center p-4 rounded bg-dark border border-secondary">
+            <a href="{% url 'course_detail' lesson.course.id %}" class="text-white text-decoration-none small">← Назад</a>
+            <button class="btn-red">Я ИЗУЧИЛ ЭТО</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
